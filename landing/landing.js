@@ -151,16 +151,34 @@
   });
   document.addEventListener('pointerleave', () => { tilt.style.transform = ''; });
 
+  // pupils follow the cursor inside the crescent eyes (clipped to the eye shape in the SVG)
+  const pupils = [$('#pupilL'), $('#pupilR')];
+  let lookX = 0, lookY = 0;
+  const look = (x, y) => {
+    lookX = Math.max(-1, Math.min(1, x)); lookY = Math.max(-1, Math.min(1, y));
+    const px = lookX * 58, py = lookY * 14 + lookX * lookX * 24 - 4;
+    pupils.forEach(p => { p.style.transform = `translate(${px.toFixed(1)}px, ${py.toFixed(1)}px)`; });
+  };
+  look(0, 0);
+  addEventListener('pointermove', e => {
+    const r = bunny.getBoundingClientRect();
+    const ex = r.left + r.width * 0.48, ey = r.top + r.height * 0.47;   // between the eyes
+    const dx = e.clientX - ex, dy = e.clientY - ey;
+    const d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 260);
+    look(dx / d * k, dy / d * k);
+  });
+  document.addEventListener('pointerleave', () => look(0, 0));
+
   const SAY = ['hi there!', 'boop!', 'KV cache hit!', 'tokens go brrr', 'down the hole →', '你好呀！', 'subscribe? 🥕', 'one more kernel…'];
   let si = 0, hops = 0;
-  bunny.addEventListener('click', e => {
+  bunnyWrap.addEventListener('click', e => {
     bunny.classList.remove('hop'); void bunny.getBoundingClientRect(); bunny.classList.add('hop');
     boost = 6;
     hops++;
     bubble.textContent = hops === 10 ? 'ok you really like me 🐰' : SAY[si++ % SAY.length];
     bubble.style.animation = 'none'; void bubble.offsetWidth; bubble.style.animation = '';
     // a little burst of tokens
-    const wrap = bunny.parentElement, wr = wrap.getBoundingClientRect();
+    const wrap = bunnyWrap, wr = wrap.getBoundingClientRect();
     for (let i = 0; i < 12; i++) {
       const t = document.createElement('span');
       t.className = 'tok'; t.textContent = GLYPHS[(Math.random() * GLYPHS.length) | 0];

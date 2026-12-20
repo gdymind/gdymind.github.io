@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
-<link rel="stylesheet" href="/landing/landing.css">
+<link rel="stylesheet" href="/landing/landing.css?v=aad52342">
 </head>
 <body>
 <canvas id="tunnel" aria-hidden="true"></canvas>
@@ -35,7 +35,7 @@
     <div class="hero-text">
       <p class="hello mono">&gt; hello, i'm</p>
       <h1 class="name" data-text="gdymind">gdymind</h1>
-      <p class="role">I work on <b>LLM inference</b> and <b>TPUs</b><br>at <b>Meta Superintelligence Labs</b>.<br>Previously Gemini inference at Google.</p>
+      <p class="role">I work on <b>LLM inference</b> and <b>TPUs</b><br>at <span class="org"><img src="/landing/icons/meta-color.svg" alt="Meta"><b>Meta Superintelligence Labs</b></span>.<br>Previously Gemini inference at <span class="org" style="white-space:nowrap"><img src="/landing/icons/google-color.svg" alt="Google">Google</span>.</p>
       <p class="typed mono"><span class="prompt">$</span> <span id="typed"></span><span class="caret"></span></p>
 
       <div class="hero-social">
@@ -49,7 +49,17 @@
 
     <div class="hero-bunny" id="bunnyWrap">
       <div class="halo"></div>
-      <div id="bunnyTilt"><img id="bunny" src="/landing/bunny.webp" alt="gdymind's bunny" draggable="false"></div>
+      <div id="bunnyTilt"><div id="bunny">
+        <img src="/landing/bunny.webp" alt="gdymind's bunny" draggable="false">
+        <svg class="eyes" viewBox="0 0 833 998" aria-hidden="true">
+          <defs>
+            <clipPath id="eyeL"><path d="M150 505 C160 470 200 438 240 436 C285 436 315 465 318 500 L318 545 C305 525 280 503 245 497 C210 493 180 500 160 515 Z"/></clipPath>
+            <clipPath id="eyeR"><path d="M475 515 C485 470 520 440 560 438 C605 438 635 470 640 505 L640 552 C625 525 595 500 560 492 C525 488 495 500 480 522 Z"/></clipPath>
+          </defs>
+          <g clip-path="url(#eyeL)"><g id="pupilL"><circle cx="238" cy="466" r="22" fill="#141414"/><circle cx="245" cy="459" r="7" fill="#fff"/></g></g>
+          <g clip-path="url(#eyeR)"><g id="pupilR"><circle cx="560" cy="466" r="22" fill="#141414"/><circle cx="567" cy="459" r="7" fill="#fff"/></g></g>
+        </svg>
+      </div></div>
       <div class="bubble mono" id="bubble">click me</div>
     </div>
 
@@ -297,6 +307,6 @@
 </footer>
 <script defer src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
 
-<script src="/landing/landing.js"></script>
+<script src="/landing/landing.js?v=4e2a9cc2"></script>
 </body>
 </html>
