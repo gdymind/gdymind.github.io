@@ -20,7 +20,7 @@ body { font-family: "Space Grotesk", "PingFang SC", "Hiragino Sans GB", "Microso
 /* reading progress: a bunny hops along a cyan line */
 #rb-progress { position: fixed; left: 0; top: 0; height: 3px; width: 0; z-index: 1100; pointer-events: none;
   background: linear-gradient(90deg, var(--rb-cyan), var(--rb-pink)); box-shadow: 0 0 10px var(--rb-cyan); }
-#rb-bunny { position: fixed; top: -2px; left: 0; width: 26px; height: 26px; z-index: 1101; pointer-events: none; transform: translateX(-50%); }
+#rb-bunny { position: fixed; top: -4px; left: 0; width: 28px; filter: drop-shadow(0 0 6px rgba(56,214,255,.6)); z-index: 1101; pointer-events: none; transform: translateX(-50%); }
 #rb-bunny.hop { animation: rb-hop .35s ease-out; }
 @keyframes rb-hop { 50% { transform: translate(-50%, -7px); } }
 

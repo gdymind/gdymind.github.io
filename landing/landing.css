@@ -81,15 +81,16 @@ main, .foot { position: relative; z-index: 2; }
 .halo::after { content: ""; position: absolute; inset: -18px; border-radius: 50%; border: 1px dashed rgba(56,214,255,.35); animation: spin 40s linear infinite; }
 @keyframes pulse { 50% { box-shadow: 0 0 0 2px rgba(56,214,255,.5), 0 0 90px 18px rgba(56,214,255,.32); } }
 @keyframes spin { to { transform: rotate(360deg); } }
-#bunny { position: relative; width: 74%; cursor: pointer; overflow: visible; filter: drop-shadow(0 18px 30px rgba(0,0,0,.55)) drop-shadow(0 0 24px rgba(56,214,255,.35));
-  animation: bob 3.2s ease-in-out infinite; transition: transform .15s; }
-@keyframes bob { 50% { transform: translateY(-10px); } }
-.ear { transform-box: fill-box; transition: transform .35s cubic-bezier(.2,1.6,.4,1); }
-#earL { transform-origin: 70% 100%; } #earR { transform-origin: 30% 100%; }
-#earL.twitch { transform: rotate(-14deg); } #earR.twitch { transform: rotate(14deg); }
-#eyesOpen, #eyesClosed { transition: opacity .15s; }
-#bunny.hop { animation: hop .6s cubic-bezier(.3,1.6,.5,1); }
-@keyframes hop { 0% { transform: translateY(0) scale(1, 1); } 20% { transform: translateY(6px) scale(1.06, .92); } 55% { transform: translateY(-46px) scale(.96, 1.05); } 100% { transform: translateY(0) scale(1, 1); } }
+#bunnyTilt { position: relative; width: 70%; transform-style: preserve-3d; transition: transform .25s ease-out; }
+#bunny { display: block; width: 100%; cursor: pointer; user-select: none; -webkit-user-drag: none;
+  -webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent 99%); mask-image: linear-gradient(to bottom, #000 82%, transparent 99%);
+  filter: drop-shadow(0 0 2px rgba(255,255,255,.35)) drop-shadow(0 0 26px rgba(56,214,255,.45));
+  transform-origin: 50% 85%; animation: breathe 3.6s ease-in-out infinite; }
+@keyframes breathe { 0%, 100% { transform: translateY(0) scale(1, 1); } 50% { transform: translateY(-8px) scale(1.012, .99); } }
+#bunny:hover { animation: wiggle .5s ease-in-out; }
+@keyframes wiggle { 25% { transform: rotate(-3deg); } 75% { transform: rotate(3deg); } }
+#bunny.hop { animation: hop .62s cubic-bezier(.3,1.5,.5,1); }
+@keyframes hop { 0% { transform: translateY(0) scale(1, 1); } 22% { transform: translateY(8px) scale(1.08, .9); } 55% { transform: translateY(-52px) scale(.95, 1.06); } 80% { transform: translateY(0) scale(1.04, .96); } 100% { transform: none; } }
 .bubble { position: absolute; top: 4%; right: 2%; background: var(--ink); color: var(--bg); font-size: 13px; padding: 6px 11px; border-radius: 12px 12px 12px 2px;
   box-shadow: 0 0 18px rgba(56,214,255,.5); transform-origin: bottom left; animation: pop .4s cubic-bezier(.2,1.6,.4,1); white-space: nowrap; }
 @keyframes pop { from { transform: scale(0); } }
@@ -165,8 +166,9 @@ main, .foot { position: relative; z-index: 2; }
 
 /* footer */
 .foot { text-align: center; padding: 80px 20px 40px; color: var(--dim); font-size: 13px; }
-.peek { width: 110px; display: block; margin: 0 auto -4px; transform: translateY(18px); transition: transform .4s cubic-bezier(.2,1.6,.4,1); }
-.foot:hover .peek { transform: translateY(0); }
+.peek { width: 120px; height: 70px; overflow: hidden; margin: 0 auto -1px; }
+.peek img { width: 120px; display: block; transform: translateY(36px); transition: transform .4s cubic-bezier(.2,1.6,.4,1); }
+.foot:hover .peek img { transform: translateY(4px); }
 .foot p { border-top: 1px solid var(--line); padding-top: 18px; margin: 0; }
 .foot p.visits { border-top: 0; padding-top: 8px; }
 .foot .visits b { color: var(--cyan); font-weight: 600; text-shadow: 0 0 10px rgba(56,214,255,.5); }

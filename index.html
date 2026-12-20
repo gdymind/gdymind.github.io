@@ -49,38 +49,7 @@
 
     <div class="hero-bunny" id="bunnyWrap">
       <div class="halo"></div>
-      <svg id="bunny" viewBox="0 0 220 250" role="img" aria-label="gdymind's bunny">
-        <defs>
-          <radialGradient id="fur" cx="50%" cy="38%" r="65%">
-            <stop offset="0" stop-color="#fffaf0"/>
-            <stop offset="1" stop-color="#eadfcb"/>
-          </radialGradient>
-        </defs>
-        <g id="earL" class="ear">
-          <path d="M78 118 C52 70 50 18 70 10 C92 2 104 60 102 112 Z" fill="url(#fur)" stroke="#121212" stroke-width="5" stroke-linejoin="round"/>
-          <path d="M82 106 C66 70 66 30 74 24 C86 18 94 64 94 104 Z" fill="#f2988a"/>
-        </g>
-        <g id="earR" class="ear">
-          <path d="M142 118 C168 70 170 18 150 10 C128 2 116 60 118 112 Z" fill="url(#fur)" stroke="#121212" stroke-width="5" stroke-linejoin="round"/>
-          <path d="M138 106 C154 70 154 30 146 24 C134 18 126 64 126 104 Z" fill="#f2988a"/>
-        </g>
-        <g id="head">
-          <ellipse cx="110" cy="168" rx="90" ry="76" fill="url(#fur)" stroke="#121212" stroke-width="5"/>
-          <g id="eyesClosed" fill="none" stroke="#121212" stroke-width="6" stroke-linecap="round">
-            <path d="M58 156 q17 -22 34 0"/>
-            <path d="M128 156 q17 -22 34 0"/>
-          </g>
-          <g id="eyesOpen" opacity="0">
-            <ellipse cx="75" cy="152" rx="11" ry="14" fill="#121212"/>
-            <ellipse cx="145" cy="152" rx="11" ry="14" fill="#121212"/>
-            <circle id="pupL" cx="79" cy="147" r="4" fill="#fff"/>
-            <circle id="pupR" cx="149" cy="147" r="4" fill="#fff"/>
-          </g>
-          <ellipse cx="58" cy="184" rx="16" ry="11" fill="#f08a7a" opacity=".85"/>
-          <ellipse cx="162" cy="184" rx="16" ry="11" fill="#f08a7a" opacity=".85"/>
-          <path id="mouth" d="M76 180 q34 40 68 0" fill="none" stroke="#121212" stroke-width="5" stroke-linecap="round"/>
-        </g>
-      </svg>
+      <div id="bunnyTilt"><img id="bunny" src="/landing/bunny.webp" alt="gdymind's bunny" draggable="false"></div>
       <div class="bubble mono" id="bubble">click me</div>
     </div>
 
@@ -319,12 +288,7 @@
 </main>
 
 <footer class="foot">
-  <svg class="peek" viewBox="0 0 120 60" aria-hidden="true">
-    <path d="M38 60 C26 34 26 6 36 4 C48 2 52 30 52 60 Z" fill="#f4ecdc" stroke="#121212" stroke-width="3"/>
-    <path d="M82 60 C94 34 94 6 84 4 C72 2 68 30 68 60 Z" fill="#f4ecdc" stroke="#121212" stroke-width="3"/>
-    <path d="M41 56 C34 36 34 14 38 12 C44 10 47 32 47 56 Z" fill="#f2988a"/>
-    <path d="M79 56 C86 36 86 14 82 12 C76 10 73 32 73 56 Z" fill="#f2988a"/>
-  </svg>
+  <div class="peek" aria-hidden="true"><img src="/landing/bunny.webp" alt=""></div>
   <p class="mono">© 2026 gdymind · built by hand, no rabbits were harmed</p>
   <p class="mono visits">
     <span id="busuanzi_container_site_pv" style="display: none">visited <b id="busuanzi_value_site_pv"></b> times</span>

@@ -140,29 +140,21 @@
   setInterval(() => { if (reduce) return; name.classList.add('glitch'); setTimeout(() => name.classList.remove('glitch'), 380); }, 5200);
 
   /* ---------------- bunny ---------------- */
-  const bunny = $('#bunny'), earL = $('#earL'), earR = $('#earR');
-  const eyesOpen = $('#eyesOpen'), eyesClosed = $('#eyesClosed'), pupL = $('#pupL'), pupR = $('#pupR');
+  const bunny = $('#bunny'), tilt = $('#bunnyTilt');
   const bubble = $('#bubble');
-  const twitch = (ear, ms = 260) => { ear.classList.add('twitch'); setTimeout(() => ear.classList.remove('twitch'), ms); };
-  setInterval(() => { const r = Math.random(); if (r < 0.45) twitch(earL); else if (r < 0.9) twitch(earR); else { twitch(earL); twitch(earR); } }, 2300);
-
-  // the bunny opens its eyes and watches the cursor when it comes close
+  // the bunny turns its head toward the cursor
   addEventListener('pointermove', e => {
-    const r = bunny.getBoundingClientRect();
-    const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height * 0.6);
-    const near = Math.hypot(dx, dy) < r.width * 1.1;
-    eyesOpen.style.opacity = near ? 1 : 0; eyesClosed.style.opacity = near ? 0 : 1;
-    const a = Math.atan2(dy, dx), m = Math.min(5, Math.hypot(dx, dy) / 30);
-    const ox = Math.cos(a) * m, oy = Math.sin(a) * m;
-    pupL.setAttribute('cx', 75 + ox); pupL.setAttribute('cy', 150 + oy);
-    pupR.setAttribute('cx', 145 + ox); pupR.setAttribute('cy', 150 + oy);
+    if (reduce) return;
+    const r = tilt.getBoundingClientRect();
+    const dx = (e.clientX - (r.left + r.width / 2)) / innerWidth, dy = (e.clientY - (r.top + r.height / 2)) / innerHeight;
+    tilt.style.transform = `perspective(900px) rotateY(${dx * 26}deg) rotateX(${-dy * 16}deg) rotate(${dx * 5}deg)`;
   });
+  document.addEventListener('pointerleave', () => { tilt.style.transform = ''; });
 
   const SAY = ['hi there!', 'boop!', 'KV cache hit!', 'tokens go brrr', 'down the hole →', '你好呀！', 'subscribe? 🥕', 'one more kernel…'];
   let si = 0, hops = 0;
   bunny.addEventListener('click', e => {
     bunny.classList.remove('hop'); void bunny.getBoundingClientRect(); bunny.classList.add('hop');
-    twitch(earL, 500); twitch(earR, 500);
     boost = 6;
     hops++;
     bubble.textContent = hops === 10 ? 'ok you really like me 🐰' : SAY[si++ % SAY.length];
