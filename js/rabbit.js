@@ -1,7 +1,7 @@
 (() => {
   const bar = document.createElement('div'); bar.id = 'rb-progress';
   const b = document.createElement('div'); b.id = 'rb-bunny';
-  b.innerHTML = '<img src="/landing/bunny.webp?v=2" alt="" style="width:100%;display:block">';
+  b.innerHTML = '<img src="/landing/bunny-eyes.webp?v=2" alt="" style="width:100%;display:block">';
   document.body.append(bar, b);
   let last = 0;
   const upd = () => {
