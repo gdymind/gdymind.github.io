@@ -1,0 +1,37 @@
+/* gdymind theme layer on top of Fluid: tunnel banner, cyan accents, bunny progress bar */
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;700&display=swap");
+:root { --rb-cyan: #38d6ff; --rb-pink: #ff8fa3; }
+body { font-family: "Space Grotesk", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif; }
+#navbar { border-bottom: 1px solid rgba(56,214,255,.15); }
+#navbar .navbar-brand strong { letter-spacing: .02em; }
+#navbar .navbar-brand::before { content: ""; display: inline-block; width: 30px; height: 30px; margin-right: 10px; vertical-align: -8px;
+  border-radius: 50%; background: url(/landing/avatar.png) center/cover; border: 2px solid var(--rb-cyan); box-shadow: 0 0 12px rgba(56,214,255,.6); }
+#navbar .nav-link:hover, #navbar .nav-item.active .nav-link { color: var(--rb-cyan) !important; text-shadow: 0 0 12px rgba(56,214,255,.6); }
+#banner .mask { background: linear-gradient(180deg, rgba(3,7,15,.15), rgba(3,7,15,.55)) !important; }
+#subtitle, .banner-text h1, .banner-text .h2 { text-shadow: 0 0 24px rgba(56,214,255,.55); font-weight: 700; letter-spacing: -.01em; }
+#board { border-radius: 18px !important; }
+[data-user-color-scheme="dark"] #board { border: 1px solid rgba(56,214,255,.14); box-shadow: 0 20px 60px -30px rgba(56,214,255,.35) !important; }
+.markdown-body h1, .markdown-body h2 { border-bottom-color: rgba(56,214,255,.2) !important; }
+.markdown-body h1::before, .markdown-body h2::before { content: "▍"; color: var(--rb-cyan); margin-right: 4px; }
+.index-card { transition: transform .25s; } .index-card:hover { transform: translateX(6px); }
+.index-header a:hover { color: var(--rb-cyan) !important; }
+.post-tag, .tag-cloud a { border-radius: 999px !important; }
+
+/* reading progress: a bunny hops along a cyan line */
+#rb-progress { position: fixed; left: 0; top: 0; height: 3px; width: 0; z-index: 1100; pointer-events: none;
+  background: linear-gradient(90deg, var(--rb-cyan), var(--rb-pink)); box-shadow: 0 0 10px var(--rb-cyan); }
+#rb-bunny { position: fixed; top: -2px; left: 0; width: 26px; height: 26px; z-index: 1101; pointer-events: none; transform: translateX(-50%); }
+#rb-bunny.hop { animation: rb-hop .35s ease-out; }
+@keyframes rb-hop { 50% { transform: translate(-50%, -7px); } }
+
+/* social links (About page) */
+.rb-social { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin: 26px 0 10px; padding: 0; list-style: none; }
+.rb-social a { --c: var(--rb-cyan); display: flex; align-items: center; gap: 12px; padding: 16px 18px; border-radius: 16px; font-weight: 600; font-size: 17px;
+  color: var(--text-color) !important; text-decoration: none !important;
+  background: linear-gradient(150deg, color-mix(in srgb, var(--c) 20%, transparent), transparent 70%);
+  border: 1.5px solid color-mix(in srgb, var(--c) 60%, transparent); transition: transform .25s cubic-bezier(.2,1.5,.4,1), box-shadow .25s; }
+.rb-social a:hover { transform: translateY(-4px); box-shadow: 0 14px 36px -12px var(--c); }
+.rb-social .iconfont { font-size: 26px; color: var(--c); }
+.rb-social small { display: block; font-weight: 400; font-size: 13px; color: var(--sec-text-color); }
+.rb-social .xhs-badge { width: 26px; height: 26px; border-radius: 6px; margin: 0 !important; box-shadow: none !important; }
+.rb-yt { --c: #ff3b3b !important; } .rb-xhs { --c: #ff2442 !important; } .rb-bili { --c: #00a1d6 !important; } .rb-x { --c: #8a9bab !important; } .rb-li { --c: #2d8cff !important; }

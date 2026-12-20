@@ -1,922 +1,333 @@
-
-
 <!DOCTYPE html>
-<html lang="en" data-default-color-scheme=auto>
-
-
-
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-
-  <link rel="apple-touch-icon" sizes="76x76" href="/img/avatar.png">
-  <link rel="icon" href="/img/avatar.png">
-  
-
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
-  <meta http-equiv="x-ua-compatible" content="ie=edge">
-  
-  <meta name="theme-color" content="#2f4154">
-  <meta name="author" content="gdymind">
-  <meta name="keywords" content="">
-  
-    <meta property="og:type" content="website">
-<meta property="og:title" content="gdymind&#39;s Blog">
-<meta property="og:url" content="https://gdymind.github.io/index.html">
-<meta property="og:site_name" content="gdymind&#39;s Blog">
-<meta property="og:locale" content="en_US">
-<meta property="article:author" content="gdymind">
-<meta name="twitter:card" content="summary_large_image">
-  
-  
-    <meta name="referrer" content="no-referrer-when-downgrade">
-  
-  
-  <title>gdymind&#39;s Blog</title>
-
-  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
-
-
-
-
-
-<!-- 主题依赖的图标库，不要自行修改 -->
-<!-- Do not modify the link that theme dependent icons -->
-
-<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
-
-
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>gdymind · down the rabbit hole of LLM inference</title>
+<meta name="description" content="gdymind — LLM inference and TPU at Meta Superintelligence Labs, prev. Gemini inference at Google. Videos and deep-dive notes on inference engines, kernels and model architecture.">
+<meta property="og:title" content="gdymind">
+<meta property="og:description" content="Down the rabbit hole of LLM inference: videos and deep-dive notes.">
+<meta property="og:image" content="https://gdymind.com/landing/avatar.png">
+<link rel="icon" href="/landing/avatar.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
-
-
-<link  rel="stylesheet" href="/css/main.css" />
-
-
-  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
-  
-    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
-  
-
-
-
-
-  <script id="fluid-configs">
-    var Fluid = window.Fluid || {};
-    Fluid.ctx = Object.assign({}, Fluid.ctx)
-    var CONFIG = {"hostname":"gdymind.github.io","root":"/","version":"1.9.8","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
-
-    if (CONFIG.web_analytics.follow_dnt) {
-      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
-      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
-    }
-  </script>
-  <script  src="/js/utils.js" ></script>
-  <script  src="/js/color-schema.js" ></script>
-  
-
-
-  
-<!-- hexo injector head_end start -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.12.0/dist/katex.min.css">
-
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/hexo-math@4.0.0/dist/style.css">
-<!-- hexo injector head_end end --><meta name="generator" content="Hexo 7.3.0"><style>mjx-container[jax="SVG"] {
-  direction: ltr;
-}
-
-mjx-container[jax="SVG"] > svg {
-  overflow: visible;
-}
-
-mjx-container[jax="SVG"][display="true"] {
-  display: block;
-  text-align: center;
-  margin: 1em 0;
-}
-
-mjx-container[jax="SVG"][justify="left"] {
-  text-align: left;
-}
-
-mjx-container[jax="SVG"][justify="right"] {
-  text-align: right;
-}
-
-g[data-mml-node="merror"] > g {
-  fill: red;
-  stroke: red;
-}
-
-g[data-mml-node="merror"] > rect[data-background] {
-  fill: yellow;
-  stroke: none;
-}
-
-g[data-mml-node="mtable"] > line[data-line] {
-  stroke-width: 70px;
-  fill: none;
-}
-
-g[data-mml-node="mtable"] > rect[data-frame] {
-  stroke-width: 70px;
-  fill: none;
-}
-
-g[data-mml-node="mtable"] > .mjx-dashed {
-  stroke-dasharray: 140;
-}
-
-g[data-mml-node="mtable"] > .mjx-dotted {
-  stroke-linecap: round;
-  stroke-dasharray: 0,140;
-}
-
-g[data-mml-node="mtable"] > svg {
-  overflow: visible;
-}
-
-[jax="SVG"] mjx-tool {
-  display: inline-block;
-  position: relative;
-  width: 0;
-  height: 0;
-}
-
-[jax="SVG"] mjx-tool > mjx-tip {
-  position: absolute;
-  top: 0;
-  left: 0;
-}
-
-mjx-tool > mjx-tip {
-  display: inline-block;
-  padding: .2em;
-  border: 1px solid #888;
-  font-size: 70%;
-  background-color: #F8F8F8;
-  color: black;
-  box-shadow: 2px 2px 5px #AAAAAA;
-}
-
-g[data-mml-node="maction"][data-toggle] {
-  cursor: pointer;
-}
-
-mjx-status {
-  display: block;
-  position: fixed;
-  left: 1em;
-  bottom: 1em;
-  min-width: 25%;
-  padding: .2em .4em;
-  border: 1px solid #888;
-  font-size: 90%;
-  background-color: #F8F8F8;
-  color: black;
-}
-
-foreignObject[data-mjx-xml] {
-  font-family: initial;
-  line-height: normal;
-  overflow: visible;
-}
-
-.MathJax path {
-  stroke-width: 3;
-}
-
-mjx-container[display="true"] {
-  overflow: auto hidden;
-}
-
-mjx-container[display="true"] + br {
-  display: none;
-}
-</style></head>
-
-
+<link rel="stylesheet" href="/landing/landing.css">
+</head>
 <body>
-  
+<canvas id="tunnel" aria-hidden="true"></canvas>
+<div id="glow" aria-hidden="true"></div>
 
-  <header>
-    
-
-<div class="header-inner" style="height: 100vh;">
-  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
-  <div class="container">
-    <a class="navbar-brand" href="/">
-      <strong>gdymind&#39;s blog</strong>
-    </a>
-
-    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
-            data-target="#navbarSupportedContent"
-            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-      <div class="animated-icon"><span></span><span></span><span></span></div>
-    </button>
-
-    <!-- Collapsible content -->
-    <div class="collapse navbar-collapse" id="navbarSupportedContent">
-      <ul class="navbar-nav ml-auto text-center">
-        
-          
-          
-          
-          
-            <li class="nav-item">
-              <a class="nav-link" href="/" target="_self">
-                <i class="iconfont icon-home-fill"></i>
-                <span>Home</span>
-              </a>
-            </li>
-          
-        
-          
-          
-          
-          
-            <li class="nav-item">
-              <a class="nav-link" href="/videos/" target="_self">
-                <i class="iconfont icon-youtube-fill"></i>
-                <span>Videos</span>
-              </a>
-            </li>
-          
-        
-          
-          
-          
-          
-            <li class="nav-item">
-              <a class="nav-link" href="/archives/" target="_self">
-                <i class="iconfont icon-archive-fill"></i>
-                <span>Archives</span>
-              </a>
-            </li>
-          
-        
-          
-          
-          
-          
-            <li class="nav-item">
-              <a class="nav-link" href="/tags/" target="_self">
-                <i class="iconfont icon-tags-fill"></i>
-                <span>Tags</span>
-              </a>
-            </li>
-          
-        
-          
-          
-          
-          
-            <li class="nav-item">
-              <a class="nav-link" href="/about/" target="_self">
-                <i class="iconfont icon-user-fill"></i>
-                <span>About</span>
-              </a>
-            </li>
-          
-        
-        
-          <li class="nav-item" id="search-btn">
-            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
-              <i class="iconfont icon-search"></i>
-            </a>
-          </li>
-          
-        
-        
-          <li class="nav-item" id="color-toggle-btn">
-            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
-              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
-            </a>
-          </li>
-        
-      </ul>
-    </div>
-  </div>
-</nav>
-
-  
-
-<div id="banner" class="banner" parallax=true
-     style="background: url('/img/sky.jpg') no-repeat center center; background-size: cover;">
-  <div class="full-bg-img">
-    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
-      <div class="banner-text text-center fade-in-up">
-        <div class="h2">
-          
-            <span id="subtitle" data-typed-text="Infra is all you need"></span>
-          
-        </div>
-
-        
-      </div>
-
-      
-        <div class="scroll-down-bar">
-          <i class="iconfont icon-arrowdown"></i>
-        </div>
-      
-    </div>
-  </div>
-</div>
-
-</div>
-
-  </header>
-
-  <main>
-    
-      <div class="container nopadding-x-md">
-        <div id="board"
-          style="margin-top: 0">
-          
-          <div class="container">
-            <div class="row">
-              <div class="col-12 col-md-10 m-auto">
-                
-
-
-  <div class="row mx-auto index-card">
-    
-    
-    <article class="col-12 col-md-12 mx-auto index-info">
-      <h2 class="index-header">
-        
-          <i class="index-pin iconfont icon-top" title="Pin on top"></i>
-        
-        <a href="/2026/11/25/Looped-Drafter/" target="_self">
-          Looped Drafter (Video + Blog)
-        </a>
-      </h2>
-
-      
-      <a class="index-excerpt index-excerpt__noimg" href="/2026/11/25/Looped-Drafter/" target="_self">
-        <div>
-          English Video Link: https://www.youtube.com/watch?v=TSPBLVls-rsChinese Video Link: https://www.youtube.com/watch?v=RXaEtSieZU0 https://research.google/pubs/give-the-drafter-a-second-chance-to-guess-pa
-        </div>
-      </a>
-
-      <div class="index-btm post-metas">
-        
-          <div class="post-meta mr-3">
-            <i class="iconfont icon-date"></i>
-            <time datetime="2026-11-25 21:00" pubdate>
-              2026-11-25
-            </time>
-          </div>
-        
-        
-        
-          <div class="post-meta">
-            <i class="iconfont icon-tags"></i>
-            
-              <a href="/tags/LLM-inference/">#LLM inference</a>
-            
-              <a href="/tags/Speculative-Decoding/">#Speculative Decoding</a>
-            
-              <a href="/tags/Looped-Transformer/">#Looped Transformer</a>
-            
-          </div>
-        
-      </div>
-    </article>
-  </div>
-
-  <div class="row mx-auto index-card">
-    
-    
-    <article class="col-12 col-md-12 mx-auto index-info">
-      <h2 class="index-header">
-        
-          <i class="index-pin iconfont icon-top" title="Pin on top"></i>
-        
-        <a href="/2026/07/06/Ragged-Paged-Attention-on-TPU/" target="_self">
-          Ragged Paged Attention on TPU (Video + Blog)
-        </a>
-      </h2>
-
-      
-      <a class="index-excerpt index-excerpt__noimg" href="/2026/07/06/Ragged-Paged-Attention-on-TPU/" target="_self">
-        <div>
-          Chinese Video Link: https://youtu.be/cx-tOvSyjN0?si=i0cdc2cOqUSBiBWDEnglish Video Link: https://www.youtube.com/watch?v=a6DwNJaN03w Paper: https://arxiv.org/abs/2604.15464 Code: https://github.com/vll
-        </div>
-      </a>
-
-      <div class="index-btm post-metas">
-        
-          <div class="post-meta mr-3">
-            <i class="iconfont icon-date"></i>
-            <time datetime="2026-07-06 21:44" pubdate>
-              2026-07-06
-            </time>
-          </div>
-        
-        
-        
-          <div class="post-meta">
-            <i class="iconfont icon-tags"></i>
-            
-              <a href="/tags/kernel/">#kernel</a>
-            
-              <a href="/tags/JAX/">#JAX</a>
-            
-              <a href="/tags/TPU/">#TPU</a>
-            
-              <a href="/tags/Pallas/">#Pallas</a>
-            
-              <a href="/tags/LLM-Inference/">#LLM Inference</a>
-            
-          </div>
-        
-      </div>
-    </article>
-  </div>
-
-  <div class="row mx-auto index-card">
-    
-    
-    <article class="col-12 col-md-12 mx-auto index-info">
-      <h2 class="index-header">
-        
-          <i class="index-pin iconfont icon-top" title="Pin on top"></i>
-        
-        <a href="/2026/12/03/open-models-2026-architecture-summary/" target="_self">
-          2026 summary: how 9 open LLMs&#39; architecture evolved (Video + Blog)
-        </a>
-      </h2>
-
-      
-      <a class="index-excerpt index-excerpt__noimg" href="/2026/12/03/open-models-2026-architecture-summary/" target="_self">
-        <div>
-          English Video Link: https://www.youtube.com/watch?v=wiFlmgYTvpYChinese Video Link: https://www.youtube.com/watch?v=0Gu49i0iL3k 0. 一句话结论2026 年的开源大模型，都不再每层都用 full attention。 我把今年 9 家主流开源模型的 attention 一层
-        </div>
-      </a>
-
-      <div class="index-btm post-metas">
-        
-          <div class="post-meta mr-3">
-            <i class="iconfont icon-date"></i>
-            <time datetime="2026-12-03 21:00" pubdate>
-              2026-12-03
-            </time>
-          </div>
-        
-        
-        
-          <div class="post-meta">
-            <i class="iconfont icon-tags"></i>
-            
-              <a href="/tags/LLM-inference/">#LLM inference</a>
-            
-              <a href="/tags/LLM/">#LLM</a>
-            
-              <a href="/tags/MoE/">#MoE</a>
-            
-              <a href="/tags/attention/">#attention</a>
-            
-          </div>
-        
-      </div>
-    </article>
-  </div>
-
-  <div class="row mx-auto index-card">
-    
-    
-    <article class="col-12 col-md-12 mx-auto index-info">
-      <h2 class="index-header">
-        
-        <a href="/2026/12/09/swarm-agent/" target="_self">
-          Hundreds of agents working for a week: how are these systems built? (Video + Blog)
-        </a>
-      </h2>
-
-      
-      <a class="index-excerpt index-excerpt__noimg" href="/2026/12/09/swarm-agent/" target="_self">
-        <div>
-          English Video Link: https://www.youtube.com/watch?v=pGgp5Sz2I4oChinese Video Link: https://www.youtube.com/watch?v=fHh0y240SMw 0. IntroHow we use agents changed several times in 2026. At the start of
-        </div>
-      </a>
-
-      <div class="index-btm post-metas">
-        
-          <div class="post-meta mr-3">
-            <i class="iconfont icon-date"></i>
-            <time datetime="2026-12-09 15:00" pubdate>
-              2026-12-09
-            </time>
-          </div>
-        
-        
-        
-          <div class="post-meta">
-            <i class="iconfont icon-tags"></i>
-            
-              <a href="/tags/LLM-agent/">#LLM agent</a>
-            
-          </div>
-        
-      </div>
-    </article>
-  </div>
-
-  <div class="row mx-auto index-card">
-    
-    
-    <article class="col-12 col-md-12 mx-auto index-info">
-      <h2 class="index-header">
-        
-        <a href="/2026/09/27/Miles-deep-dive-fully-async-RL/" target="_self">
-          Miles v0.1 deep dive - Fully Async RL
-        </a>
-      </h2>
-
-      
-      <a class="index-excerpt index-excerpt__noimg" href="/2026/09/27/Miles-deep-dive-fully-async-RL/" target="_self">
-        <div>
-          This blog is distilled from Miles v0.1 paper’s Section 1-4: Intro, Rollout, Training, and Weight Update.  It is more detailed that the official blog, trying to include every key statement of the pape
-        </div>
-      </a>
-
-      <div class="index-btm post-metas">
-        
-          <div class="post-meta mr-3">
-            <i class="iconfont icon-date"></i>
-            <time datetime="2026-09-27 23:42" pubdate>
-              2026-09-27
-            </time>
-          </div>
-        
-        
-        
-      </div>
-    </article>
-  </div>
-
-  <div class="row mx-auto index-card">
-    
-    
-    <article class="col-12 col-md-12 mx-auto index-info">
-      <h2 class="index-header">
-        
-        <a href="/2026/08/01/NLL-CE-KL-pretrain-and-SFT-loss/" target="_self">
-          Loss in Pretraining / SFT
-        </a>
-      </h2>
-
-      
-      <a class="index-excerpt index-excerpt__noimg" href="/2026/08/01/NLL-CE-KL-pretrain-and-SFT-loss/" target="_self">
-        <div>
-          0. One shared loss O(1T) params, O(10k) chips, O(1 month) training -&gt; one line of cross-entropy loss both pretraining and SFT use it diff between pretraining and SFT: loss mask.  In this blog, we w
-        </div>
-      </a>
-
-      <div class="index-btm post-metas">
-        
-          <div class="post-meta mr-3">
-            <i class="iconfont icon-date"></i>
-            <time datetime="2026-08-01 22:30" pubdate>
-              2026-08-01
-            </time>
-          </div>
-        
-        
-        
-          <div class="post-meta">
-            <i class="iconfont icon-tags"></i>
-            
-              <a href="/tags/Training/">#Training</a>
-            
-              <a href="/tags/LLM/">#LLM</a>
-            
-          </div>
-        
-      </div>
-    </article>
-  </div>
-
-  <div class="row mx-auto index-card">
-    
-    
-    <article class="col-12 col-md-12 mx-auto index-info">
-      <h2 class="index-header">
-        
-        <a href="/2026/06/29/DSpark/" target="_self">
-          DSpark: DeepSeek&#39;s new speculative decoding work (Video + Blog)
-        </a>
-      </h2>
-
-      
-      <a class="index-excerpt index-excerpt__noimg" href="/2026/06/29/DSpark/" target="_self">
-        <div>
-          English Video Link: https://www.youtube.com/watch?v=iluBkgFl53EChinese Video Link: https://www.youtube.com/watch?v=diorl2YLuO8 0. What is speculative decoding  Drafting: a small drafter model proposes
-        </div>
-      </a>
-
-      <div class="index-btm post-metas">
-        
-          <div class="post-meta mr-3">
-            <i class="iconfont icon-date"></i>
-            <time datetime="2026-06-29 21:27" pubdate>
-              2026-06-29
-            </time>
-          </div>
-        
-        
-        
-          <div class="post-meta">
-            <i class="iconfont icon-tags"></i>
-            
-              <a href="/tags/LLM-inference/">#LLM inference</a>
-            
-              <a href="/tags/Sepculative-Decoding/">#Sepculative Decoding</a>
-            
-          </div>
-        
-      </div>
-    </article>
-  </div>
-
-  <div class="row mx-auto index-card">
-    
-    
-    <article class="col-12 col-md-12 mx-auto index-info">
-      <h2 class="index-header">
-        
-        <a href="/2026/04/27/DeepSeek-V4-attention-deep-dive-say-yes-to-longer-context/" target="_self">
-          DeepSeek V4 attention: how it handles longer context (Video + Blog)
-        </a>
-      </h2>
-
-      
-      <a class="index-excerpt index-excerpt__noimg" href="/2026/04/27/DeepSeek-V4-attention-deep-dive-say-yes-to-longer-context/" target="_self">
-        <div>
-          English Video Link: https://www.youtube.com/watch?v=x8r5EWuelwkChinese Video Link: https://www.youtube.com/watch?v=Lj0XXRRny70 1. Long context challenges   2. From MLA, DSA to HCA&#x2F;CSA  3. MLA: lo
-        </div>
-      </a>
-
-      <div class="index-btm post-metas">
-        
-          <div class="post-meta mr-3">
-            <i class="iconfont icon-date"></i>
-            <time datetime="2026-04-27 23:13" pubdate>
-              2026-04-27
-            </time>
-          </div>
-        
-        
-        
-          <div class="post-meta">
-            <i class="iconfont icon-tags"></i>
-            
-              <a href="/tags/LLM-inference/">#LLM inference</a>
-            
-          </div>
-        
-      </div>
-    </article>
-  </div>
-
-  <div class="row mx-auto index-card">
-    
-    
-    <article class="col-12 col-md-12 mx-auto index-info">
-      <h2 class="index-header">
-        
-        <a href="/2026/04/19/RoPE/" target="_self">
-          Rotary Position Embedding (RoPE) deep dive
-        </a>
-      </h2>
-
-      
-      <a class="index-excerpt index-excerpt__noimg" href="/2026/04/19/RoPE/" target="_self">
-        <div>
-          0. Why positional encoding (PE)?Standard attention has no sense of order.   Give it “I ate food” or “food ate I” —&gt; same output We need to inject position info explicitly  Two flavors:  Absolute PE
-        </div>
-      </a>
-
-      <div class="index-btm post-metas">
-        
-          <div class="post-meta mr-3">
-            <i class="iconfont icon-date"></i>
-            <time datetime="2026-04-19 23:00" pubdate>
-              2026-04-19
-            </time>
-          </div>
-        
-        
-        
-          <div class="post-meta">
-            <i class="iconfont icon-tags"></i>
-            
-              <a href="/tags/LLM/">#LLM</a>
-            
-              <a href="/tags/positional-encoding/">#positional encoding</a>
-            
-          </div>
-        
-      </div>
-    </article>
-  </div>
-
-  <div class="row mx-auto index-card">
-    
-    
-    <article class="col-12 col-md-12 mx-auto index-info">
-      <h2 class="index-header">
-        
-        <a href="/2026/04/04/vLLM-Omni-deep-dive/" target="_self">
-          vLLM-Omni deep dive
-        </a>
-      </h2>
-
-      
-      <a class="index-excerpt index-excerpt__noimg" href="/2026/04/04/vLLM-Omni-deep-dive/" target="_self">
-        <div>
-          0. What is Omni-modality? Omni- is a Latin prefix meaning “all” or “every” Omnipotent: All-powerful Omniscient: All-knowing   OAI released GPT-4o (GPT-4 Omni), shifting from unimodal (text-only) to o
-        </div>
-      </a>
-
-      <div class="index-btm post-metas">
-        
-          <div class="post-meta mr-3">
-            <i class="iconfont icon-date"></i>
-            <time datetime="2026-04-04 17:58" pubdate>
-              2026-04-04
-            </time>
-          </div>
-        
-        
-        
-          <div class="post-meta">
-            <i class="iconfont icon-tags"></i>
-            
-              <a href="/tags/LLM-inference/">#LLM inference</a>
-            
-              <a href="/tags/vLLM/">#vLLM</a>
-            
-              <a href="/tags/Omni/">#Omni</a>
-            
-          </div>
-        
-      </div>
-    </article>
-  </div>
-
-
-
-  <nav aria-label="navigation">
-    <span class="pagination" id="pagination">
-      <span class="page-number current">1</span><a class="page-number" href="/page/2/#board">2</a><a class="page-number" href="/page/3/#board">3</a><a class="page-number" href="/page/4/#board">4</a><a class="extend next" rel="next" href="/page/2/#board"><i class="iconfont icon-arrowright"></i></a>
-    </span>
+<header class="topbar">
+  <a class="brand" href="/"><img src="/landing/avatar.png" alt="">gdymind</a>
+  <nav>
+    <a href="/about/">About</a>
+    <a href="#videos">Videos</a>
+    <a href="#writing">Blog</a>
+    <a href="/archives/">Archive</a>
+    <a class="navcta" href="#find">Find me</a>
   </nav>
+</header>
 
+<main>
+  <section class="hero">
+    <div class="hero-text">
+      <p class="hello mono">&gt; hello, i'm</p>
+      <h1 class="name" data-text="gdymind">gdymind</h1>
+      <p class="role">I work on <b>LLM inference</b> and <b>TPUs</b><br>at <b>Meta Superintelligence Labs</b>.<br>Previously Gemini inference at Google.</p>
+      <p class="typed mono"><span class="prompt">$</span> <span id="typed"></span><span class="caret"></span></p>
 
-
-              </div>
-            </div>
-          </div>
-        </div>
+      <div class="hero-social">
+        <a class="sbtn yt" href="https://www.youtube.com/@gdymind7021" target="_blank" rel="noopener"><i class="iconfont icon-youtube-fill"></i>YouTube</a>
+        <a class="sbtn xhs" href="https://www.xiaohongshu.com/user/profile/5faff1b40000000001002eba" target="_blank" rel="noopener"><img class="xhs-badge" src="/landing/icons/xhs.svg" alt="">小红书</a>
+        <a class="sbtn bili" href="https://space.bilibili.com/30894774" target="_blank" rel="noopener"><i class="iconfont icon-bilibili-fill"></i>哔哩哔哩</a>
+        <a class="sbtn x" href="https://x.com/gdymind" target="_blank" rel="noopener"><i class="iconfont icon-twitter-fill"></i>X</a>
+        <a class="sbtn li" href="https://www.linkedin.com/in/huibing-dong-728a3914b/" target="_blank" rel="noopener"><i class="iconfont icon-linkedin-fill"></i>LinkedIn</a>
       </div>
-    
+    </div>
 
-    
-      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
-        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+    <div class="hero-bunny" id="bunnyWrap">
+      <div class="halo"></div>
+      <svg id="bunny" viewBox="0 0 220 250" role="img" aria-label="gdymind's bunny">
+        <defs>
+          <radialGradient id="fur" cx="50%" cy="38%" r="65%">
+            <stop offset="0" stop-color="#fffaf0"/>
+            <stop offset="1" stop-color="#eadfcb"/>
+          </radialGradient>
+        </defs>
+        <g id="earL" class="ear">
+          <path d="M78 118 C52 70 50 18 70 10 C92 2 104 60 102 112 Z" fill="url(#fur)" stroke="#121212" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M82 106 C66 70 66 30 74 24 C86 18 94 64 94 104 Z" fill="#f2988a"/>
+        </g>
+        <g id="earR" class="ear">
+          <path d="M142 118 C168 70 170 18 150 10 C128 2 116 60 118 112 Z" fill="url(#fur)" stroke="#121212" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M138 106 C154 70 154 30 146 24 C134 18 126 64 126 104 Z" fill="#f2988a"/>
+        </g>
+        <g id="head">
+          <ellipse cx="110" cy="168" rx="90" ry="76" fill="url(#fur)" stroke="#121212" stroke-width="5"/>
+          <g id="eyesClosed" fill="none" stroke="#121212" stroke-width="6" stroke-linecap="round">
+            <path d="M58 156 q17 -22 34 0"/>
+            <path d="M128 156 q17 -22 34 0"/>
+          </g>
+          <g id="eyesOpen" opacity="0">
+            <ellipse cx="75" cy="152" rx="11" ry="14" fill="#121212"/>
+            <ellipse cx="145" cy="152" rx="11" ry="14" fill="#121212"/>
+            <circle id="pupL" cx="79" cy="147" r="4" fill="#fff"/>
+            <circle id="pupR" cx="149" cy="147" r="4" fill="#fff"/>
+          </g>
+          <ellipse cx="58" cy="184" rx="16" ry="11" fill="#f08a7a" opacity=".85"/>
+          <ellipse cx="162" cy="184" rx="16" ry="11" fill="#f08a7a" opacity=".85"/>
+          <path id="mouth" d="M76 180 q34 40 68 0" fill="none" stroke="#121212" stroke-width="5" stroke-linecap="round"/>
+        </g>
+      </svg>
+      <div class="bubble mono" id="bubble">click me</div>
+    </div>
+
+    <a class="scrollcue mono" href="#stats">follow the rabbit <span>↓</span></a>
+  </section>
+
+  <section class="stats" id="stats">
+    <div class="stat reveal"><b class="count" data-to="14">0</b><span>videos</span></div>
+    <div class="stat reveal" style="--d:80ms"><b class="count" data-to="33">0</b><span>deep-dive posts</span></div>
+    <div class="stat reveal" style="--d:160ms"><b>EN · 中文</b><span>every video, two languages</span></div>
+    <div class="stat reveal" style="--d:240ms"><b>JAX · Pallas · XLA</b><span>what I hack on</span></div>
+  </section>
+
+  <section class="block" id="videos">
+    <div class="block-head reveal">
+      <p class="kicker mono">01 / videos</p>
+      <h2>Latest videos</h2>
+      <div class="tabs" role="tablist">
+        <button class="tab on" data-show="en">English</button>
+        <button class="tab" data-show="zh">中文</button>
+      </div>
+    </div>
+    <div class="vgrid" data-lang-grid="en">
+      <article class="vcard reveal" style="--d:0ms" data-lang="en">
+        <a class="vthumb" href="https://www.youtube.com/watch?v=pGgp5Sz2I4o" target="_blank" rel="noopener">
+          <img src="https://i.ytimg.com/vi/pGgp5Sz2I4o/hqdefault.jpg" alt="" loading="lazy">
+          <span class="vplay" aria-hidden="true"></span>
+          <span class="vdur">35:28</span>
+        </a>
+        <div class="vbody">
+          <a class="vtitle" href="https://www.youtube.com/watch?v=pGgp5Sz2I4o" target="_blank" rel="noopener">Hundreds of Agents, Working for Days: How Is the System Designed?</a>
+          <a class="vblog" href="/2026/12/09/swarm-agent/">Blog →</a>
+        </div>
+      </article>
+      <article class="vcard reveal" style="--d:70ms" data-lang="en">
+        <a class="vthumb" href="https://www.youtube.com/watch?v=wiFlmgYTvpY" target="_blank" rel="noopener">
+          <img src="https://i.ytimg.com/vi/wiFlmgYTvpY/hqdefault.jpg" alt="" loading="lazy">
+          <span class="vplay" aria-hidden="true"></span>
+          <span class="vdur">40:47</span>
+        </a>
+        <div class="vbody">
+          <a class="vtitle" href="https://www.youtube.com/watch?v=wiFlmgYTvpY" target="_blank" rel="noopener">2026 summary: how 9 open LLMs&#x27; architecture evolved</a>
+          <a class="vblog" href="/2026/12/03/open-models-2026-architecture-summary/">Blog →</a>
+        </div>
+      </article>
+      <article class="vcard reveal" style="--d:140ms" data-lang="en">
+        <a class="vthumb" href="https://www.youtube.com/watch?v=TSPBLVls-rs" target="_blank" rel="noopener">
+          <img src="https://i.ytimg.com/vi/TSPBLVls-rs/hqdefault.jpg" alt="" loading="lazy">
+          <span class="vplay" aria-hidden="true"></span>
+          <span class="vdur">17:37</span>
+        </a>
+        <div class="vbody">
+          <a class="vtitle" href="https://www.youtube.com/watch?v=TSPBLVls-rs" target="_blank" rel="noopener">Looped Drafter (Google): applying looped Transformer to speculative decoding</a>
+          <a class="vblog" href="/2026/11/25/Looped-Drafter/">Blog →</a>
+        </div>
+      </article>
+      <article class="vcard reveal" style="--d:210ms" data-lang="en">
+        <a class="vthumb" href="https://www.youtube.com/watch?v=a6DwNJaN03w" target="_blank" rel="noopener">
+          <img src="https://i.ytimg.com/vi/a6DwNJaN03w/hqdefault.jpg" alt="" loading="lazy">
+          <span class="vplay" aria-hidden="true"></span>
+          <span class="vdur">36:47</span>
+        </a>
+        <div class="vbody">
+          <a class="vtitle" href="https://www.youtube.com/watch?v=a6DwNJaN03w" target="_blank" rel="noopener">Stop Staring Over GPUs Only: TPUs Are Riding the Next AI Wave</a>
+          <a class="vblog" href="/2026/07/06/Ragged-Paged-Attention-on-TPU/">Blog →</a>
+        </div>
+      </article>
+      <article class="vcard reveal" style="--d:280ms" data-lang="en">
+        <a class="vthumb" href="https://www.youtube.com/watch?v=iluBkgFl53E" target="_blank" rel="noopener">
+          <img src="https://i.ytimg.com/vi/iluBkgFl53E/hqdefault.jpg" alt="" loading="lazy">
+          <span class="vplay" aria-hidden="true"></span>
+          <span class="vdur">20:12</span>
+        </a>
+        <div class="vbody">
+          <a class="vtitle" href="https://www.youtube.com/watch?v=iluBkgFl53E" target="_blank" rel="noopener">Deep dive into DSpark: semi-autoregressive speculative decoding</a>
+          <a class="vblog" href="/2026/06/29/DSpark/">Blog →</a>
+        </div>
+      </article>
+      <article class="vcard reveal" style="--d:350ms" data-lang="en">
+        <a class="vthumb" href="https://www.youtube.com/watch?v=x8r5EWuelwk" target="_blank" rel="noopener">
+          <img src="https://i.ytimg.com/vi/x8r5EWuelwk/hqdefault.jpg" alt="" loading="lazy">
+          <span class="vplay" aria-hidden="true"></span>
+          <span class="vdur">11:11</span>
+        </a>
+        <div class="vbody">
+          <a class="vtitle" href="https://www.youtube.com/watch?v=x8r5EWuelwk" target="_blank" rel="noopener">Deepseek v4 attention deep dive: how it handles 1M context</a>
+          <a class="vblog" href="/2026/04/27/DeepSeek-V4-attention-deep-dive-say-yes-to-longer-context/">Blog →</a>
+        </div>
+      </article></div>
+    <div class="vgrid hidden" data-lang-grid="zh">
+      <article class="vcard reveal" style="--d:0ms" data-lang="zh">
+        <a class="vthumb" href="https://www.youtube.com/watch?v=fHh0y240SMw" target="_blank" rel="noopener">
+          <img src="https://i.ytimg.com/vi/fHh0y240SMw/hqdefault.jpg" alt="" loading="lazy">
+          <span class="vplay" aria-hidden="true"></span>
+          <span class="vdur">35:21</span>
+        </a>
+        <div class="vbody">
+          <a class="vtitle" href="https://www.youtube.com/watch?v=fHh0y240SMw" target="_blank" rel="noopener">几百个 Agent 长时间协作，系统架构是怎么设计的？</a>
+          <a class="vblog" href="/2026/12/09/swarm-agent/">博客 →</a>
+        </div>
+      </article>
+      <article class="vcard reveal" style="--d:70ms" data-lang="zh">
+        <a class="vthumb" href="https://www.youtube.com/watch?v=0Gu49i0iL3k" target="_blank" rel="noopener">
+          <img src="https://i.ytimg.com/vi/0Gu49i0iL3k/hqdefault.jpg" alt="" loading="lazy">
+          <span class="vplay" aria-hidden="true"></span>
+          <span class="vdur">36:57</span>
+        </a>
+        <div class="vbody">
+          <a class="vtitle" href="https://www.youtube.com/watch?v=0Gu49i0iL3k" target="_blank" rel="noopener">年终盘点：半小时总结26年大模型演化</a>
+          <a class="vblog" href="/2026/12/03/open-models-2026-architecture-summary/">博客 →</a>
+        </div>
+      </article>
+      <article class="vcard reveal" style="--d:140ms" data-lang="zh">
+        <a class="vthumb" href="https://www.youtube.com/watch?v=RXaEtSieZU0" target="_blank" rel="noopener">
+          <img src="https://i.ytimg.com/vi/RXaEtSieZU0/hqdefault.jpg" alt="" loading="lazy">
+          <span class="vplay" aria-hidden="true"></span>
+          <span class="vdur">15:44</span>
+        </a>
+        <div class="vbody">
+          <a class="vtitle" href="https://www.youtube.com/watch?v=RXaEtSieZU0" target="_blank" rel="noopener">Google新作：接着loop接着舞</a>
+          <a class="vblog" href="/2026/11/25/Looped-Drafter/">博客 →</a>
+        </div>
+      </article>
+      <article class="vcard reveal" style="--d:210ms" data-lang="zh">
+        <a class="vthumb" href="https://www.youtube.com/watch?v=_sjWxUyEFR4" target="_blank" rel="noopener">
+          <img src="https://i.ytimg.com/vi/_sjWxUyEFR4/hqdefault.jpg" alt="" loading="lazy">
+          <span class="vplay" aria-hidden="true"></span>
+          <span class="vdur">4:28</span>
+        </a>
+        <div class="vbody">
+          <a class="vtitle" href="https://www.youtube.com/watch?v=_sjWxUyEFR4" target="_blank" rel="noopener">程序员 给到夯还是拉</a>
+          
+        </div>
+      </article>
+      <article class="vcard reveal" style="--d:280ms" data-lang="zh">
+        <a class="vthumb" href="https://www.youtube.com/watch?v=cx-tOvSyjN0" target="_blank" rel="noopener">
+          <img src="https://i.ytimg.com/vi/cx-tOvSyjN0/hqdefault.jpg" alt="" loading="lazy">
+          <span class="vplay" aria-hidden="true"></span>
+          <span class="vdur">32:36</span>
+        </a>
+        <div class="vbody">
+          <a class="vtitle" href="https://www.youtube.com/watch?v=cx-tOvSyjN0" target="_blank" rel="noopener">别只盯着 GPU 了：TPU 走向浪潮之巅</a>
+          <a class="vblog" href="/2026/07/06/Ragged-Paged-Attention-on-TPU/">博客 →</a>
+        </div>
+      </article>
+      <article class="vcard reveal" style="--d:350ms" data-lang="zh">
+        <a class="vthumb" href="https://www.youtube.com/watch?v=diorl2YLuO8" target="_blank" rel="noopener">
+          <img src="https://i.ytimg.com/vi/diorl2YLuO8/hqdefault.jpg" alt="" loading="lazy">
+          <span class="vplay" aria-hidden="true"></span>
+          <span class="vdur">18:48</span>
+        </a>
+        <div class="vbody">
+          <a class="vtitle" href="https://www.youtube.com/watch?v=diorl2YLuO8" target="_blank" rel="noopener">推理成本打下来 咱就有了</a>
+          <a class="vblog" href="/2026/06/29/DSpark/">博客 →</a>
+        </div>
+      </article></div>
+    <a class="more" href="/videos/">All videos →</a>
+  </section>
+
+  <section class="block" id="writing">
+    <div class="block-head reveal">
+      <p class="kicker mono">02 / blog</p>
+      <h2>Notes from the hole</h2>
+    </div>
+    <div class="plist">
+      <a class="prow reveal" style="--d:0ms" href="/2026/12/09/swarm-agent/">
+        <span class="pdate">2026.12.09</span>
+        <span class="ptitle">Hundreds of agents working for a week: how are these systems built? (Video + Blog)</span>
+        <span class="ptags"><span class="ptag">LLM agent</span></span>
+        <span class="parrow" aria-hidden="true">→</span>
       </a>
-    
+      <a class="prow reveal" style="--d:50ms" href="/2026/12/03/open-models-2026-architecture-summary/">
+        <span class="pdate">2026.12.03</span>
+        <span class="ptitle">2026 summary: how 9 open LLMs' architecture evolved (Video + Blog)</span>
+        <span class="ptags"><span class="ptag">LLM inference</span><span class="ptag">LLM</span></span>
+        <span class="parrow" aria-hidden="true">→</span>
+      </a>
+      <a class="prow reveal" style="--d:100ms" href="/2026/11/25/Looped-Drafter/">
+        <span class="pdate">2026.11.25</span>
+        <span class="ptitle">Looped Drafter (Video + Blog)</span>
+        <span class="ptags"><span class="ptag">LLM inference</span><span class="ptag">Speculative Decoding</span></span>
+        <span class="parrow" aria-hidden="true">→</span>
+      </a>
+      <a class="prow reveal" style="--d:150ms" href="/2026/09/27/Miles-deep-dive-fully-async-RL/">
+        <span class="pdate">2026.09.27</span>
+        <span class="ptitle">Miles v0.1 deep dive - Fully Async RL</span>
+        <span class="ptags"></span>
+        <span class="parrow" aria-hidden="true">→</span>
+      </a>
+      <a class="prow reveal" style="--d:200ms" href="/2026/08/01/NLL-CE-KL-pretrain-and-SFT-loss/">
+        <span class="pdate">2026.08.01</span>
+        <span class="ptitle">Loss in Pretraining / SFT</span>
+        <span class="ptags"><span class="ptag">Training</span><span class="ptag">LLM</span></span>
+        <span class="parrow" aria-hidden="true">→</span>
+      </a>
+      <a class="prow reveal" style="--d:250ms" href="/2026/07/06/Ragged-Paged-Attention-on-TPU/">
+        <span class="pdate">2026.07.06</span>
+        <span class="ptitle">Ragged Paged Attention on TPU (Video + Blog)</span>
+        <span class="ptags"><span class="ptag">kernel</span><span class="ptag">JAX</span></span>
+        <span class="parrow" aria-hidden="true">→</span>
+      </a>
+      <a class="prow reveal" style="--d:300ms" href="/2026/06/29/DSpark/">
+        <span class="pdate">2026.06.29</span>
+        <span class="ptitle">DSpark: DeepSeek's new speculative decoding work (Video + Blog)</span>
+        <span class="ptags"><span class="ptag">LLM inference</span><span class="ptag">Sepculative Decoding</span></span>
+        <span class="parrow" aria-hidden="true">→</span>
+      </a>
+      <a class="prow reveal" style="--d:350ms" href="/2026/04/27/DeepSeek-V4-attention-deep-dive-say-yes-to-longer-context/">
+        <span class="pdate">2026.04.27</span>
+        <span class="ptitle">DeepSeek V4 attention: how it handles longer context (Video + Blog)</span>
+        <span class="ptags"><span class="ptag">LLM inference</span></span>
+        <span class="parrow" aria-hidden="true">→</span>
+      </a></div>
+    <a class="more" href="/blog/">All 33 posts →</a>
+  </section>
 
-    
-      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
-     aria-hidden="true">
-  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
-    <div class="modal-content">
-      <div class="modal-header text-center">
-        <h4 class="modal-title w-100 font-weight-bold">Search</h4>
-        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
-          <span aria-hidden="true">&times;</span>
-        </button>
-      </div>
-      <div class="modal-body mx-3">
-        <div class="md-form mb-5">
-          <input type="text" id="local-search-input" class="form-control validate">
-          <label data-error="x" data-success="v" for="local-search-input">Keyword</label>
-        </div>
-        <div class="list-group" id="local-search-result"></div>
-      </div>
+  <section class="block find" id="find">
+    <div class="block-head reveal">
+      <p class="kicker mono">03 / find me</p>
+      <h2>Find the rabbit</h2>
+      <p class="sub">New videos land on YouTube, 小红书 and 哔哩哔哩. Say hi on X or LinkedIn.</p>
     </div>
-  </div>
-</div>
-
-    
-
-    
-  </main>
-
-  <footer>
-    <div class="footer-inner">
-  
-    <div class="footer-content">
-       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    <div class="sgrid">
+      <a class="stile yt reveal" href="https://www.youtube.com/@gdymind7021" target="_blank" rel="noopener">
+        <i class="iconfont icon-youtube-fill"></i><b>YouTube</b><span>English &amp; 中文 videos</span><em>Subscribe ↗</em></a>
+      <a class="stile xhs reveal" style="--d:60ms" href="https://www.xiaohongshu.com/user/profile/5faff1b40000000001002eba" target="_blank" rel="noopener">
+        <img class="xhs-badge big" src="/landing/icons/xhs.svg" alt=""><b>小红书</b><span>中文视频</span><em>关注 ↗</em></a>
+      <a class="stile bili reveal" style="--d:120ms" href="https://space.bilibili.com/30894774" target="_blank" rel="noopener">
+        <i class="iconfont icon-bilibili-fill"></i><b>哔哩哔哩</b><span>中文视频</span><em>关注 ↗</em></a>
+      <a class="stile x reveal" style="--d:180ms" href="https://x.com/gdymind" target="_blank" rel="noopener">
+        <i class="iconfont icon-twitter-fill"></i><b>X</b><span>@gdymind</span><em>Follow ↗</em></a>
+      <a class="stile li reveal" style="--d:240ms" href="https://www.linkedin.com/in/huibing-dong-728a3914b/" target="_blank" rel="noopener">
+        <i class="iconfont icon-linkedin-fill"></i><b>LinkedIn</b><span>work &amp; talks</span><em>Connect ↗</em></a>
     </div>
-  
-  
-    <div class="statistics">
-  
-  
+  </section>
+</main>
 
-  
-    
-      <span id="busuanzi_container_site_pv" style="display: none">
-        visited 
-        <span id="busuanzi_value_site_pv"></span>
-         times
-      </span>
-    
-    
-      <span id="busuanzi_container_site_uv" style="display: none">
-        unique visitors: 
-        <span id="busuanzi_value_site_uv"></span>
-        
-      </span>
-    
-    
+<footer class="foot">
+  <svg class="peek" viewBox="0 0 120 60" aria-hidden="true">
+    <path d="M38 60 C26 34 26 6 36 4 C48 2 52 30 52 60 Z" fill="#f4ecdc" stroke="#121212" stroke-width="3"/>
+    <path d="M82 60 C94 34 94 6 84 4 C72 2 68 30 68 60 Z" fill="#f4ecdc" stroke="#121212" stroke-width="3"/>
+    <path d="M41 56 C34 36 34 14 38 12 C44 10 47 32 47 56 Z" fill="#f2988a"/>
+    <path d="M79 56 C86 36 86 14 82 12 C76 10 73 32 73 56 Z" fill="#f2988a"/>
+  </svg>
+  <p class="mono">© 2026 gdymind · built by hand, no rabbits were harmed</p>
+</footer>
 
-  
-
-</div>
-
-  
-  
-</div>
-
-  </footer>
-
-  <!-- Scripts -->
-  
-  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
-  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
-
-  <script>
-    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
-    NProgress.start()
-    window.addEventListener('load', function() {
-      NProgress.done();
-    })
-  </script>
-
-
-<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
-<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
-<script  src="/js/events.js" ></script>
-<script  src="/js/plugins.js" ></script>
-
-
-  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
-  <script>
-    (function (window, document) {
-      var typing = Fluid.plugins.typing;
-      var subtitle = document.getElementById('subtitle');
-      if (!subtitle || !typing) {
-        return;
-      }
-      var text = subtitle.getAttribute('data-typed-text');
-      
-        typing(text);
-      
-    })(window, document);
-  </script>
-
-
-
-
-  
-    <script  src="/js/img-lazyload.js" ></script>
-  
-
-
-
-
-  <script  src="/js/local-search.js" ></script>
-
-  <script defer src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js" ></script>
-
-
-
-
-
-<!-- 主题的启动项，将它保持在最底部 -->
-<!-- the boot of the theme, keep it at the bottom -->
-<script  src="/js/boot.js" ></script>
-
-
-  
-
-  <noscript>
-    <div class="noscript-warning">Blog works best with JavaScript enabled</div>
-  </noscript>
+<script src="/landing/landing.js"></script>
 </body>
 </html>
