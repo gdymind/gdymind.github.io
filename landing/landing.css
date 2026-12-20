@@ -168,6 +168,8 @@ main, .foot { position: relative; z-index: 2; }
 .peek { width: 110px; display: block; margin: 0 auto -4px; transform: translateY(18px); transition: transform .4s cubic-bezier(.2,1.6,.4,1); }
 .foot:hover .peek { transform: translateY(0); }
 .foot p { border-top: 1px solid var(--line); padding-top: 18px; margin: 0; }
+.foot p.visits { border-top: 0; padding-top: 8px; }
+.foot .visits b { color: var(--cyan); font-weight: 600; text-shadow: 0 0 10px rgba(56,214,255,.5); }
 
 /* reveal on scroll */
 .reveal { opacity: 0; transform: translateY(26px); transition: opacity .7s ease var(--d, 0ms), transform .7s cubic-bezier(.2,1,.3,1) var(--d, 0ms); }
