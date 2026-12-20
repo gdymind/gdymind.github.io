@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
-<link rel="stylesheet" href="/landing/landing.css?v=aad52342">
+<link rel="stylesheet" href="/landing/landing.css?v=9f7eb965">
 </head>
 <body>
 <canvas id="tunnel" aria-hidden="true"></canvas>
@@ -35,7 +35,7 @@
     <div class="hero-text">
       <p class="hello mono">&gt; hello, i'm</p>
       <h1 class="name" data-text="gdymind">gdymind</h1>
-      <p class="role">I work on <b>LLM inference</b> and <b>TPUs</b><br>at <span class="org"><img src="/landing/icons/meta-color.svg" alt="Meta"><b>Meta Superintelligence Labs</b></span>.<br>Previously Gemini inference at <span class="org" style="white-space:nowrap"><img src="/landing/icons/google-color.svg" alt="Google">Google</span>.</p>
+      <p class="role">I work on <b>TPU inference</b><br>at <span class="org"><img src="/landing/icons/meta-color.svg" alt="Meta"><b>Meta Superintelligence Labs</b></span>.<br>Previously Gemini inference at <span class="org" style="white-space:nowrap"><img src="/landing/icons/google-color.svg" alt="Google">Google</span>.</p>
       <p class="typed mono"><span class="prompt">$</span> <span id="typed"></span><span class="caret"></span></p>
 
       <div class="hero-social">
@@ -53,11 +53,17 @@
         <img src="/landing/bunny.webp" alt="gdymind's bunny" draggable="false">
         <svg class="eyes" viewBox="0 0 833 998" aria-hidden="true">
           <defs>
-            <clipPath id="eyeL"><path d="M150 505 C160 470 200 438 240 436 C285 436 315 465 318 500 L318 545 C305 525 280 503 245 497 C210 493 180 500 160 515 Z"/></clipPath>
-            <clipPath id="eyeR"><path d="M475 515 C485 470 520 440 560 438 C605 438 635 470 640 505 L640 552 C625 525 595 500 560 492 C525 488 495 500 480 522 Z"/></clipPath>
+            <path id="eyePathL" d="M122 550 C119 544 119 518 125 500 C131 482 142 458 160 445 C178 432 208 424 230 422 C252 420 272 426 290 435 C308 444 325 461 335 475 C345 489 350 506 352 520 C354 534 348 552 345 560 C342 568 338 570 332 567 C326 564 321 550 310 540 C299 530 280 514 265 507 C250 500 234 500 220 500 C206 500 192 504 180 510 C168 516 155 528 145 535 C135 542 125 556 122 550 Z"/>
+            <path id="eyePathR" d="M440 550 C440 539 449 480 460 460 C471 440 488 434 505 427 C522 420 541 416 560 417 C579 418 603 421 620 430 C637 439 651 456 660 470 C669 484 673 502 675 515 C677 528 673 542 670 550 C667 558 662 566 655 562 C648 558 642 535 630 525 C618 515 597 505 580 500 C563 495 545 494 530 495 C515 496 502 500 490 505 C478 510 468 518 460 525 C452 532 440 561 440 550 Z"/>
+            <clipPath id="eyeL"><use href="#eyePathL"/></clipPath>
+            <clipPath id="eyeR"><use href="#eyePathR"/></clipPath>
+            <filter id="ink" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="1" seed="7"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter>
           </defs>
-          <g clip-path="url(#eyeL)"><g id="pupilL"><circle cx="238" cy="466" r="22" fill="#141414"/><circle cx="245" cy="459" r="7" fill="#fff"/></g></g>
-          <g clip-path="url(#eyeR)"><g id="pupilR"><circle cx="560" cy="466" r="22" fill="#141414"/><circle cx="567" cy="459" r="7" fill="#fff"/></g></g>
+          <g clip-path="url(#eyeL)"><g id="pupilL"><circle cx="238" cy="462" r="27" fill="#141414"/><circle cx="248" cy="452" r="8.5" fill="#fff"/><circle cx="229" cy="472" r="3.5" fill="#fff" opacity=".7"/></g></g>
+          <g clip-path="url(#eyeR)"><g id="pupilR"><circle cx="562" cy="458" r="27" fill="#141414"/><circle cx="572" cy="448" r="8.5" fill="#fff"/><circle cx="553" cy="468" r="3.5" fill="#fff" opacity=".7"/></g></g>
+          <g fill="none" stroke="#161616" stroke-width="14" stroke-linejoin="round" filter="url(#ink)">
+            <use href="#eyePathL"/><use href="#eyePathR"/>
+          </g>
         </svg>
       </div></div>
       <div class="bubble mono" id="bubble">click me</div>
