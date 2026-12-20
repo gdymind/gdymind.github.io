@@ -142,32 +142,42 @@
   /* ---------------- bunny ---------------- */
   const bunny = $('#bunny'), tilt = $('#bunnyTilt');
   const bubble = $('#bubble');
-  // the bunny turns its head toward the cursor
-  addEventListener('pointermove', e => {
-    if (reduce) return;
-    const r = tilt.getBoundingClientRect();
-    const dx = (e.clientX - (r.left + r.width / 2)) / innerWidth, dy = (e.clientY - (r.top + r.height / 2)) / innerHeight;
-    tilt.style.transform = `perspective(900px) rotateY(${dx * 26}deg) rotateX(${-dy * 16}deg) rotate(${dx * 5}deg)`;
-  });
-  document.addEventListener('pointerleave', () => { tilt.style.transform = ''; });
-
-  // pupils follow the cursor inside the crescent eyes (clipped to the eye shape in the SVG)
+  // the bunny turns its head and its pupils follow the cursor (pupils are clipped to the crescent eyes in the SVG).
+  // Positions are measured once (and on resize / scroll), never inside pointermove, and all DOM writes are batched
+  // into one requestAnimationFrame, so the eyes keep up with the cursor without forcing a layout on every event.
   const pupils = [$('#pupilL'), $('#pupilR')];
-  let lookX = 0, lookY = 0;
-  const look = (x, y) => {
-    lookX = Math.max(-1, Math.min(1, x)); lookY = Math.max(-1, Math.min(1, y));
-    const px = lookX * 58, py = lookY * 14 + lookX * lookX * 24 - 4;
-    pupils.forEach(p => { p.style.transform = `translate(${px.toFixed(1)}px, ${py.toFixed(1)}px)`; });
+  let head = null, eyes = null;                 // page coords (scroll-independent)
+  const measure = () => {
+    const t = tilt.style.transform; tilt.style.transform = 'none';
+    const b = bunny.getBoundingClientRect();
+    head = { x: b.left + b.width / 2 + scrollX, y: b.top + b.height / 2 + scrollY };
+    eyes = { x: b.left + b.width * 0.48 + scrollX, y: b.top + b.height * 0.47 + scrollY };
+    tilt.style.transform = t;
   };
-  look(0, 0);
-  addEventListener('pointermove', e => {
-    const r = bunny.getBoundingClientRect();
-    const ex = r.left + r.width * 0.48, ey = r.top + r.height * 0.47;   // between the eyes
-    const dx = e.clientX - ex, dy = e.clientY - ey;
-    const d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 260);
-    look(dx / d * k, dy / d * k);
-  });
-  document.addEventListener('pointerleave', () => look(0, 0));
+  addEventListener('resize', () => { head = null; });
+  addEventListener('load', () => { head = null; });
+  let mx = null, my = null, queued = false;
+  const eyeFrame = () => {
+    queued = false;
+    if (!head) measure();
+    let tx = 'none', px = 0, py = -4;
+    if (mx !== null) {
+      const hx = mx + scrollX - head.x, hy = my + scrollY - head.y;
+      if (!reduce) tx = `perspective(900px) rotateY(${hx / innerWidth * 26}deg) rotateX(${-hy / innerHeight * 16}deg) rotate(${hx / innerWidth * 5}deg)`;
+      const dx = mx + scrollX - eyes.x, dy = my + scrollY - eyes.y;
+      const d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 260);
+      const lx = dx / d * k, ly = dy / d * k;
+      px = lx * 50; py = ly * 14 + lx * lx * 16 - 4;
+    }
+    tilt.style.transform = tx;
+    const pt = `translate(${px.toFixed(1)}px, ${py.toFixed(1)}px)`;
+    pupils[0].style.transform = pt; pupils[1].style.transform = pt;
+  };
+  const kick = () => { if (!queued) { queued = true; requestAnimationFrame(eyeFrame); } };
+  addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; kick(); }, { passive: true });
+  addEventListener('scroll', kick, { passive: true });
+  document.addEventListener('pointerleave', () => { mx = my = null; kick(); });
+  kick();
 
   const SAY = ['hi there!', 'boop!', 'KV cache hit!', 'tokens go brrr', 'down the hole →', '你好呀！', 'subscribe? 🥕', 'one more kernel…'];
   let si = 0, hops = 0;
