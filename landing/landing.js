@@ -160,7 +160,9 @@
   const eyeFrame = () => {
     queued = false;
     if (!head) measure();
-    let tx = 'none', px = 0, py = -4;
+    // with no cursor the pupils rest bottom-left, as in the original avatar
+    const RL = -0.75, RD = 0.66;
+    let tx = 'none', px = RL * 50, py = RD * 14 + RL * RL * 16 - 4;
     if (mx !== null) {
       const hx = mx + scrollX - head.x, hy = my + scrollY - head.y;
       if (!reduce) tx = `perspective(900px) rotateY(${hx / innerWidth * 26}deg) rotateX(${-hy / innerHeight * 16}deg) rotate(${hx / innerWidth * 5}deg)`;
