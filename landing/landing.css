@@ -196,9 +196,17 @@ main, .foot { position: relative; z-index: 2; }
 
 /* footer */
 .foot { text-align: center; padding: 80px 20px 40px; color: var(--dim); font-size: 13px; }
-.peek { width: 120px; height: 70px; overflow: hidden; margin: 0 auto -1px; }
-.peek img { width: 120px; display: block; transform: translateY(36px); transition: transform .4s cubic-bezier(.2,1.6,.4,1); }
-.foot:hover .peek img { transform: translateY(4px); }
+/* the same cyan-pink ears as on the g of gdymind (same em proportions, at font-size 160px), peeking over the footer line */
+.peek { position: relative; width: 120px; height: 70px; overflow: hidden; margin: 0 auto -1px; }
+.peek-ears { position: absolute; left: 50%; bottom: -.03em; font-size: 160px; display: flex; align-items: flex-end; gap: .075em;
+  transform: translate(-50%, .085em); transition: transform .4s cubic-bezier(.2,1.6,.4,1); }
+.peek-ears i { display: block; width: .06em; height: .235em; border-radius: 999px 999px .02em .02em; transform-origin: 50% 100%;
+  background: linear-gradient(180deg, var(--pink), var(--cyan) 75%); box-shadow: 0 0 .08em rgba(56,214,255,.55);
+  transform: rotate(var(--r)); animation: perk 5s cubic-bezier(.3,1.6,.5,1) 1.4s infinite; }
+.peek-ears i:first-child { --r: -14deg; }
+.peek-ears i:last-child { --r: 10deg; height: .2em; animation-delay: 1.52s; }
+.foot:hover .peek-ears { transform: translate(-50%, 0); }
+.foot:hover .peek-ears i { animation: perk 1.1s cubic-bezier(.3,1.6,.5,1) infinite; }
 .foot p { border-top: 1px solid var(--line); padding-top: 18px; margin: 0; }
 .foot p.visits { border-top: 0; padding-top: 8px; }
 .foot .visits b { color: var(--cyan); font-weight: 600; text-shadow: 0 0 10px rgba(56,214,255,.5); }
